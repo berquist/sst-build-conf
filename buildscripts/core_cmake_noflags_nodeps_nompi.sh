@@ -10,9 +10,8 @@ set -eo pipefail
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPTDIR}"/compilers.bash
 
-toolchain="${1}"
-
-source_compilers_nompi "${toolchain}"
+source_compilers_path_nompi "${1:-}"
+source_python_uv
 
 suffix="$(clean_suffix cmake_noflags_nodeps_nompi_${toolchain})"
 
@@ -28,9 +27,11 @@ cmake \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=1 \
     -B"${dir_build}" \
     -S"${dir_src}/experimental" \
+    -DPython_EXECUTABLE="$(dirname "${python_config_loc}")"/python3 \
     -DSST_DISABLE_MPI=ON \
     -DCMAKE_INSTALL_PREFIX="${dir_install}"
 
 cmake --build "${dir_build}"
 cmake --install "${dir_build}"
+write_sst_env "${dir_install}"
 ln -fsv "${dir_build}"/compile_commands.json "${dir_src}"/compile_commands.json

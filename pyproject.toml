@@ -1,0 +1,20 @@
+# The Python environment for the *_nodeps*.sh build scripts.  The
+# *_spack.sh scripts take Python from spack_envs/<os>/spack.yaml.
+[project]
+name = "sst-build-conf"
+version = "0"
+requires-python = "==3.9.*"
+dependencies = [
+  # sst-elements: golem needs NumPy, and merlin tests need networkx and SymPy
+  "networkx",
+  "numpy",
+  "sympy",
+  # sst-test-core and sst-test-elements: lit, and color and concurrent tests
+  "blessings",
+  "lit",
+  "pygments",
+  "testtools",
+]
+
+[tool.uv]
+package = false
