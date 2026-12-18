@@ -13,6 +13,7 @@ source "${SCRIPTDIR}"/compilers.bash
 toolchain="${1}"
 
 source_compilers_mpi "${toolchain}"
+source_python_spack
 
 suffix="$(clean_suffix cmake_noflags_spack_${toolchain})"
 
@@ -33,8 +34,10 @@ cmake \
     -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
     -B"${dir_build}" \
     -S"${dir_src}/experimental" \
+    -DPython_EXECUTABLE="$(dirname "${python_config_loc}")"/python3 \
     -DCMAKE_INSTALL_PREFIX="${dir_install}"
 
 cmake --build "${dir_build}"
 cmake --install "${dir_build}"
+write_sst_env "${dir_install}"
 ln -fsv "${dir_build}"/compile_commands.json "${dir_src}"/compile_commands.json

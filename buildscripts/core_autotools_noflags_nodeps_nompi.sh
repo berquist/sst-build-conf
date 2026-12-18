@@ -14,9 +14,8 @@ set -eo pipefail
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPTDIR}"/compilers.bash
 
-toolchain="${1}"
-
-source_compilers_nompi "${toolchain}"
+source_compilers_path_nompi "${1:-}"
+source_python_uv
 
 suffix="$(clean_suffix autotools_noflags_nodeps_nompi_${toolchain})"
 
@@ -41,6 +40,7 @@ INSTALL="$(command -v install) -p" "${dir_src}"/configure \
     --prefix="${dir_install}"
 
 bear_make_install
+write_sst_env "${dir_install}"
 ln -fsv "${dir_build}"/compile_commands.json "${dir_src}"/compile_commands.json
 # no installation available
 # make html

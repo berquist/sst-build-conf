@@ -16,6 +16,7 @@ source "${SCRIPTDIR}"/compilers.bash
 toolchain="${1}"
 
 source_compilers_mpi "${toolchain}"
+source_python_spack
 
 suffix="$(clean_suffix autotools_noflags_spack_${toolchain})"
 
@@ -39,6 +40,7 @@ INSTALL="$(command -v install) -p" "${dir_src}"/configure \
     --prefix="${dir_install}"
 
 bear_make_install
+write_sst_env "${dir_install}"
 ln -fsv "${dir_build}"/compile_commands.json "${dir_src}"/compile_commands.json
 # no installation available
 # make html
