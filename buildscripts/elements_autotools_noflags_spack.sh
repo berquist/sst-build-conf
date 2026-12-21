@@ -14,6 +14,7 @@ source "${SCRIPTDIR}"/spack_deps_elements.sh
 toolchain="${1}"
 
 source_compilers_mpi "${toolchain}"
+source_python_spack
 
 suffix="$(clean_suffix autotools_noflags_spack_${toolchain})"
 

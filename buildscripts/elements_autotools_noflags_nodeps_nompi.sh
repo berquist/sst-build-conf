@@ -10,9 +10,8 @@ set -eo pipefail
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPTDIR}"/compilers.bash
 
-toolchain="${1}"
-
-source_compilers_nompi "${toolchain}"
+source_compilers_path_nompi "${1:-}"
+source_python_uv
 
 suffix="$(clean_suffix autotools_noflags_nodeps_nompi_${toolchain})"
 

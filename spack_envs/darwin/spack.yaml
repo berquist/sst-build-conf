@@ -1,7 +1,12 @@
 ---
 spack:
-  view: false
+  view:
+    default:
+      root: .spack-env/view
+      link: run
   config:
+    # Python 3.9 is EOL, so Spack marks it as deprecated.
+    deprecated: true
     install_tree:
       padded_length: 128
   mirrors:
@@ -15,18 +20,24 @@ spack:
   concretizer:
     unify: true
   specs:
+    - bear
     - dramsim2
     # - dramsim3
     - goblin-hmc-sim
     - hbm-dramsim2
+    - hdf5
     - llvm@18
     - nvdimmsim
     - openmpi@4.1.8
     - otf2
+    - python@3.9
+    - py-blessings
     # doesn't exist yet
     # - py-galois
     - py-lit
     - py-networkx
     - py-numpy
+    - py-pygments
     - py-sympy
+    - py-testtools
     - ramulator

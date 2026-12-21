@@ -14,9 +14,7 @@ set -eo pipefail
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPTDIR}"/compilers.bash
 
-toolchain="${1}"
-
-source_compilers_mpi "${toolchain}"
+source_compilers_path_mpi "${1:-}"
 
 suffix="$(clean_suffix autotools_noflags_nodeps_${toolchain})"
 
@@ -36,7 +34,8 @@ git clean -Xdf .
 
 pushd src
 (
-    export PATH="${dir_install}/bin:${PATH}"
+    # shellcheck source=/dev/null  # written by the core build
+    source "${dir_install}/bin/sst-env.sh"
     bear_make
     # Unlike the other build scripts, run the tests because they're so cheap.
     sst-test-elements -w '*externalelement*'
